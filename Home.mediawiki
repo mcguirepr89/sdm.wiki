@@ -48,7 +48,7 @@ Here's how to quickly and easily to create and customize an IMG file and burn it
 
 * '''Install sdm and systemd-container:''' <code>sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/EZsdmInstaller | bash</code>
 
-* '''If needed, download the desired RasPiOS zipped IMG''' from the raspberrypi.org website and unzip it. Direct link to the downloads: [https://downloads.raspberrypi.org/ Raspberry Pi Downloads](). Pick the latest image in the folder '''raspios_full_armhf''' (32-bit), '''raspios_lite_armhf''' (32-bit), '''raspios_arm64''' (64-bit Beta), or '''raspios_lite_arm64''' (64-bit Beta), as appropriate.
+* '''If needed, download the desired RasPiOS zipped IMG''' from the raspberrypi.org website and unzip it. Direct link to the downloads: [https://downloads.raspberrypi.org/ Raspberry Pi Downloads]. Pick the latest image in the folder '''raspios_full_armhf''' (32-bit), '''raspios_lite_armhf''' (32-bit), '''raspios_arm64''' (64-bit Beta), or '''raspios_lite_arm64''' (64-bit Beta), as appropriate.
 
 * '''Customize the image:''' <code>sudo /usr/local/sdm/sdm 2020-08-20-raspios-buster-armhf-full.img --customize --wpa /path/to/working/wpa_supplicant.conf --L10n --restart</code>
 
