@@ -186,15 +186,15 @@ sdm consists of a primary script sdm and several supporting scripts:
 
 * '''sdm-phase1'''  &mdash; Asks for and changes the password for the '''pi''' user. Optionally, if you used the sdm <code>--user</code> switch, creates your personal account, sets its password, directory and protections, etc. If <code>--aptcache</code> was specified, the IMG is enabled as an apt-cacher-ng client. See below for details on apt-cacher-ng.
 
-::sdm-phase1 installs the apps that you've specified. You control which applications are installed by using the <code>--apps</code> switch. The value for the <code>--apps</code> switch can either be a quoted, space-separated list ("pkg1 pkg2 pgk3"), or @somefile, where somefile has a list of applications to install, one per line. Comments are indicated by a pound sign (#) and are ignored, so you can document your app list if desired. If the specified file is not found, sdm will look in the sdm directory (/usr/local/sdm). 
+:: sdm-phase1 installs the apps that you've specified. You control which applications are installed by using the <code>--apps</code> switch. The value for the <code>--apps</code> switch can either be a quoted, space-separated list ("pkg1 pkg2 pgk3"), or @somefile, where somefile has a list of applications to install, one per line. Comments are indicated by a pound sign (#) and are ignored, so you can document your app list if desired. If the specified file is not found, sdm will look in the sdm directory (/usr/local/sdm). 
 
-::sdm-phase1 also installs the 'X' apps that you've specified. You control which applications are installed by using the <code>--xapps</code> switch. The value for the <code>--xapps</code> switch is treated the same as for the <code>--apps</code> switch above. This is probably more interesting if you're using RasPiOS Lite, which does not include the X Windows software in the image. The example file <code>sdm-xapps-example</code> provides one example of installing a minimal X Windows system, but since there are a multitude of ways to install X11, display managers, window managers, and X11-based applications, you'll undoubtedly want to build your own xapps list.
+:: sdm-phase1 also installs the 'X' apps that you've specified. You control which applications are installed by using the <code>--xapps</code> switch. The value for the <code>--xapps</code> switch is treated the same as for the <code>--apps</code> switch above. This is probably more interesting if you're using RasPiOS Lite, which does not include the X Windows software in the image. The example file <code>sdm-xapps-example</code> provides one example of installing a minimal X Windows system, but since there are a multitude of ways to install X11, display managers, window managers, and X11-based applications, you'll undoubtedly want to build your own xapps list.
 
-:::* There is no restriction that the '''xapps''' list actually contains X Windows apps; it can be used as a set of secondary apps if desired.
+::* There is no restriction that the '''xapps''' list actually contains X Windows apps; it can be used as a set of secondary apps if desired.
 
-:::* App installation is enabled by providing the '''apps''' and/or '''xapps''' values to the <code>--poptions</code> command switch.
+::* App installation is enabled by providing the '''apps''' and/or '''xapps''' values to the <code>--poptions</code> command switch.
 
-:::* sdm does not '''require''' that you separate your app list into "apps" and "X apps". This is done solely to provide you with more fine-grained control over app selection. For instance, you might not want to install the X apps into a server image, but want both sets installed on a Desktop configuration.
+::* sdm does not '''require''' that you separate your app list into "apps" and "X apps". This is done solely to provide you with more fine-grained control over app selection. For instance, you might not want to install the X apps into a server image, but want both sets installed on a Desktop configuration.
 
 * '''sdm-apt'''  &mdash; sdm-apt is an optional script that you can use to issue apt commands when in Phase 1 or via <code>sdm --explore</code>. It logs the apt output in /etc/sdm/apt.log along with all the other apt operations done in by sdm in customizing your image. Refer to the script for details.
 * '''sdm-firstboot'''  &mdash; sdm-firstboot is a systemd service run on first system boot to set the WiFi country, enables Pi-specific devices if configured, and optionally run any Custom FirstBoot scripts.
@@ -220,7 +220,7 @@ The settings in 1piboot.conf can be controlled by editing the config file, or vi
 
 === First Boot configuration settings ===
 
-The following can only be set in the context of a running system, so are set during the first boot of the operating system. Details on each of these settings are available in the <code>sudo raspi-config</code> command. Unless otherwise specified, you enable the setting by uncommenting the corresponding line in 1piboot.conf and setting it to 0 (enabled) or other value as noted (e.g., '''audio''', '''pi4video''', '''boot_behaviour''', and '''boot_order''').
+The following can only be set in the context of a running system, so are set during the first boot of the operating system. Details on each of these settings are available in the <code>sudo raspi-config</code> command. Unless otherwise specified, you enable the setting by uncommenting the corresponding line in 1piboot.conf and setting it to 0 (enabled) or other value as noted (e.g., ''audio'', ''pi4video'', ''boot_behaviour'', and ''boot_order'').
 
 * '''boot_splash''' &mdash; Enable a splash screen at boot time
 * '''boot_wait''' &mdash; Wait for a network connection to be established
@@ -241,7 +241,7 @@ The following can only be set in the context of a running system, so are set dur
 * '''boot_order''' &mdash; Set the boot order. Valid settings are: '''B1''':Boot from SD Card if available else boot from USB, '''B2''':Boot from USB USB if available else boot from SD Card, '''B3''': Network boot if SD Card boot fails. See the "Boot Order" section below.
 * '''overclock''' &mdash; Enable overclocking. Valid settings are: '''None''', '''Modest''', '''Medium''', '''High''', '''Turbo'''. This setting is for Pi 1 and 2 only and will silently fail on all other Pi models.
 
-'''NOTE:''' Not all of the above settings have been thoroughy tested and verified. They simply call <code>raspi-config</code>, so '''should just work'''. If you run into a problem, please open an issue on this github.
+'''NOTE:''' Not all of the above settings have been thoroughy tested and verified. They simply call <code>raspi-config</code>, so ''should just work''. If you run into a problem, please open an issue on this github.
 
 ==== First Boot Automatic System Restart ====
 One last First Boot setting controls whether the system automatically restarts at the completion of the First Boot processing. This is controlled with the <code>--restart</code> switch (or equivalently <code>--reboot</code>). The automatic system restart will wait until the system boot process has fully completed before restarting.
@@ -283,7 +283,7 @@ sdm commands consist of:
 
 * <code>sudo /usr/local/sdm/sdm --explore raspios-image.img</code>
 
-::'''''''OR'''''''
+::'''''OR'''''
 
 ::<code>sudo /usr/local/sdm/sdm --explore /dev/sdX</code>
 
@@ -295,7 +295,7 @@ sdm commands consist of:
 
 * <code>sudo /usr/local/sdm/sdm --mount raspios-image.img</code>
 
-::'''''''OR'''''''
+::'''''OR'''''
 
 ::<code>sudo /usr/local/sdm/sdm --mount /dev/sdX</code>
 
@@ -303,58 +303,59 @@ sdm commands consist of:
 
 ::'''NOTE: BE VERY CAREFUL!''' When you use the <code>--mount</code> command you're running as root with access to everything! If you copy or delete a file and neglect to prefix the file directory reference with '''/mnt/sdm''' you will modify your running system.
 
-* <code>sudo /usr/local/sdm/sdm --info</code> '''what''' &mdash; Display one of the databases that specify timezones, locale, keymaps, and wifi-country. The '''what''' argument can be one of <code>time</code>, <code>locale</code>, <code>keymap</code>, or <code>wifi</code>. The requested database is displayed with the <code>less</code> command. <code>--info help</code> will display the list of options.
+* <code>sudo /usr/local/sdm/sdm --info</code> ''what'' &mdash; Display one of the databases that specify timezones, locale, keymaps, and wifi-country. The ''what'' argument can be one of <code>time</code>, <code>locale</code>, <code>keymap</code>, or <code>wifi</code>. The requested database is displayed with the <code>less</code> command. <code>--info help</code> will display the list of options.
 
 
 sdm has a broad set of command switches. These can be specified in any case (UPPER, lower, or MiXeD).
 
-* <code>--1piboot</code> '''conffile''' &mdash; Specify a 1piboot.conf file to use instead of the one in /usr/local/sdm/1piboot/1piboot.conf. Note that this is less preferable than using the <code>--bootset</code> command switch.
-* <code>--apps</code> '''applist''' &mdash; Specifies a list of apps to install. This can be either a quoted list of space-separate apps ("zip iperf3 nmap") or a pointer to a file (@file), which has one package name per line. Comments are preceded by a pound sign ('#') and are ignored. You must specify <code>--poptions apps</code> in order for sdm to process the '''apps''' list.
-* <code>--apssid</code> '''SSID''' &mdash; Use the specified SSID for the Captive Portal instead of the default 'sdm'. See the Captive Portal section below for details.
-* <code>--apip</code> '''IPaddr''' &mdash; use the specified IP Address instead of the default 10.1.1.1. See the Captive Portal section below for details.
-* <code>--aptcache</code> '''IPaddr''' &mdash; Use APT caching. The argument is the IP address of the apt-cacher-ng server
-* <code>--apt-dist-upgrade</code> &mdash; Some RasPiOS Bullseye images have a strange software configuration, which causes <code>apt-get upgrade</code> to fail. This switch forces sdm to use <code>apt-get --dist-upgrade</code> which updates correctly. [In the 2021-10-30 set of images, the "with Desktop" versions have a set of problematic VLC modules installed.]
-* <code>--b1script</code> '''script''' &mdash; Call '''script''' when burning. '''script''' will be called after the output has been burned, and operates in effectively a '''Phase 0''' environment. See section '''Burn Scripts''' below.
-* <code>--b2script</code> '''script''' &mdash; Like <code>--b1script</code>, but is called in an nspawn container. See section '''Burn Scripts''' below.
+* <code>--1piboot</code> ''conffile'' &mdash; Specify a 1piboot.conf file to use instead of the one in /usr/local/sdm/1piboot/1piboot.conf. Note that this is less preferable than using the <code>--bootset</code> command switch.
+* <code>--apps</code> ''applist'' &mdash; Specifies a list of apps to install. This can be either a quoted list of space-separate apps ("zip iperf3 nmap") or a pointer to a file (@file), which has one package name per line. Comments are preceded by a pound sign ('#') and are ignored. You must specify <code>--poptions apps</code> in order for sdm to process the ''apps'' list.
+* <code>--apssid</code> ''SSID'' &mdash; Use the specified SSID for the Captive Portal instead of the default 'sdm'. See the Captive Portal section below for details.
+* <code>--apip</code> ''IPaddr'' &mdash; use the specified IP Address instead of the default 10.1.1.1. See the Captive Portal section below for details.
+* <code>--aptcache</code> ''IPaddr'' &mdash; Use APT caching. The argument is the IP address of the apt-cacher-ng server
+* <code>--apt-dist-upgrade</code> &mdash; Some RasPiOS Bullseye images have a strange software configuration, which causes <code>apt-get upgrade</code> to fail. This switch forces sdm to use <code>apt-get --dist-upgrade</code> which updates correctly. (In the 2021-10-30 set of images, the "with Desktop" versions have a set of problematic VLC modules installed.)
+* <code>--b1script</code> ''script'' &mdash; Call ''script'' when burning. ''script'' will be called after the output has been burned, and operates in effectively a ''Phase 0'' environment. See section ''Burn Scripts'' below.
+* <code>--b2script</code> ''script'' &mdash; Like <code>--b1script</code>, but is called in an nspawn container. See section ''Burn Scripts'' below.
 * <code>--batch</code> &mdash; Do not provide an interactive command prompt inside the nspawn container
-* <code>--bootadd</code> '''key:value,key:value,...''' &mdash; Add new keys/values to /boot/config.txt
-* <code>--bootconfig</code> '''key:value,key:value,...''' &mdash; Update existing, commented keys in /boot/config.txt
-* <code>--bootset</code>  '''key:value,key:value,...''' &mdash; Change system configuration settings. See 1piboot.conf section above.
-* <code>--bootscripts</code> &mdash; Directs sdm-firstboot to run the boot scripts in 1piboot/'''.sh. If <code>--bootscripts</code> is specified when creating the sdm-enhanced IMG, every SD Card burned will run the boot scripts on First Boot. If not specified on IMG creation, it can be also be specified when burning the SD Card to run the boot scripts on that SD Card.
-* <code>--cron-d</code> '''file''' &mdash; Copy the cron file to /etc/cron.d. <code>--cron-d</code> can be specified multiple times to copy multiple files.
-* <code>--cron-hourly</code> '''file''' &mdash; Copy the cron file to /etc/cron.hourly. <code>--cron-hourly</code> can be specified multiple times to copy multiple files.
-* <code>--cron-daily</code> '''file''' &mdash; Copy the cron file to /etc/cron.daily. <code>--cron-daily</code> can be specified multiple times to copy multiple files.
-* <code>--cron-weekly</code> '''file''' &mdash; Copy the cron file to /etc/cron.weekly. <code>--cron-weekly</code> can be specified multiple times to copy multiple files.
-* <code>--cron-monthly</code> '''file''' &mdash; Copy the cron file to /etc/cron.monthly. <code>--cron-monthly</code> can be specified multiple times to copy multiple files.
+* <code>--bootadd</code> ''key:value,key:value,...'' &mdash; Add new keys/values to /boot/config.txt
+* <code>--bootconfig</code> ''key:value,key:value,...'' &mdash; Update existing, commented keys in /boot/config.txt
+* <code>--bootset</code>  ''key:value,key:value,...'' &mdash; Change system configuration settings. See 1piboot.conf section above.
+* <code>--bootscripts</code> &mdash; Directs sdm-firstboot to run the boot scripts in 1piboot/*.sh. If <code>--bootscripts</code> is specified when creating the sdm-enhanced IMG, every SD Card burned will run the boot scripts on First Boot. If not specified on IMG creation, it can be also be specified when burning the SD Card to run the boot scripts on that SD Card.
+* <code>--cron-d</code> ''file'' &mdash; Copy the cron file to /etc/cron.d. <code>--cron-d</code> can be specified multiple times to copy multiple files.
+* <code>--cron-hourly</code> ''file'' &mdash; Copy the cron file to /etc/cron.hourly. <code>--cron-hourly</code> can be specified multiple times to copy multiple files.
+* <code>--cron-daily</code> ''file'' &mdash; Copy the cron file to /etc/cron.daily. <code>--cron-daily</code> can be specified multiple times to copy multiple files.
+* <code>--cron-weekly</code> ''file'' &mdash; Copy the cron file to /etc/cron.weekly. <code>--cron-weekly</code> can be specified multiple times to copy multiple files.
+* <code>--cron-monthly</code> ''file'' &mdash; Copy the cron file to /etc/cron.monthly. <code>--cron-monthly</code> can be specified multiple times to copy multiple files.
 * <code>--cron-systemd</code> &mdash; Disable the cron service and enable cron via systemd sockets instead. One less process in the system, but some cron features are not supported, such as user-level crontabs.
-* <code>--cscript</code> '''scriptname''' &mdash; Specifies the path to your Custom Phase Script, which will be run as described in the Custom Phase Script section below.
-* <code>--csrc</code> '''/path/to/csrcdir''' &mdash; A source directory string that can be used in your Custom Phase Script. One use for this is to have a directory tree where all your customizations are kept, and pass in the directory tree to sdm with <code>--csrc</code>. 
+* <code>--cscript</code> ''scriptname'' &mdash; Specifies the path to your Custom Phase Script, which will be run as described in the Custom Phase Script section below.
+* <code>--csrc</code> ''/path/to/csrcdir'' &mdash; A source directory string that can be used in your Custom Phase Script. One use for this is to have a directory tree where all your customizations are kept, and pass in the directory tree to sdm with <code>--csrc</code>. 
 * <code>--custom[1-4]</code> &mdash; 4 variables (custom1, custom2, custom3, and custom4) that can be used to further customize your Custom Phase Script.
 * <code>--datefmt "fmt"</code> &mdash; Use the specified date format instead of the default "%Y-%m-%d %H:%M:%S". See <code>man date</code> for format string details.
-* <code>--ddsw</code> '''"switches"''' &mdash; Provide switches for the <code>dd</code> command used with <code>--burn</code>. The default is "bs=16M iflag=direct". If <code>--ddsw</code> is specified, the default value is replaced.
+* <code>--ddsw</code> ''"switches"'' &mdash; Provide switches for the <code>dd</code> command used with <code>--burn</code>. The default is "bs=16M iflag=direct". If <code>--ddsw</code> is specified, the default value is replaced.
 * <code>--dhcpcdwait</code> &mdash; Enable 'wait for network' (raspi-config System option S6).
-* <code>--dhcpcd</code> '''file''' &mdash; Append the contents of the specified file to /etc/dhcpcd.conf in the Customized Image.
-* <code>--disable</code> '''option''' &mdash; Disable specified options in the comma-separated list. Supported options: <code>bluetooth</code>, <code>piwiz</code>, <code>swap</code>, <code>triggerhappy</code>, <code>wifi</code>.
-::''' <code>bluetooth</code> &mdash; Block bluetooth via /etc/modprobe.d/blacklist-sdm-bluetooth.conf and disable the hciuart service
-::''' <code>piwiz</code> &mdash; Don't run piwiz during first system boot if LXDE is installed. All the settings in piwiz can be accomplished in sdm
-::''' <code>swap</code> &mdash; Disables the dphys-swapfile service. No service, no swap file.
-::''' <code>triggerhappy</code> &mdash; Disable the Triggerhappy service, which most people don't use. This also disables the udev rule that creates boot-time log spew.
-::''' <code>wifi</code> &mdash; Disable wifi via /etc/modprobe.d/blacklist-sdm-wifi.conf, which disables the onboard WiFi adapter.
-* <code>--dtoverlay</code> '''string''' &mdash; Add a dtoverlay to /boot/config.txt with the specified string, one dtoverlay per switch. Multiple <code>--dtoverlay</code> switches can be specified. They will all be added to config.txt
-* <code>--dtparam</code> '''string''' &mdash; Add a dtparam to /boot/config.txt with the specified string, one dtparam per switch. Multiple --dtparam switches can be specified. They will all be added to config.txt
-* <code>--eeprom</code> '''value''' &mdash; Change the eeprom value in /etc/default/rpi-eeprom-update. The RasPiOS default is 'critical', which is fine for most users. Change only if you know what you're doing.
-* <code>--exports</code> '''file''' &mdash; Copy the specified file into the image as /etc/exports
-* <code>--fstab</code> '''file''' &mdash; Append the contents of the specified file to /etc/fstab in the Customized Image. This is useful if you want the same /etc/fstab entries on your RasPiOS systems.
+* <code>--dhcpcd</code> ''file'' &mdash; Append the contents of the specified file to /etc/dhcpcd.conf in the Customized Image.
+* <code>--disable</code> ''option'' &mdash; Disable specified options in the comma-separated list. Supported options: <code>bluetooth</code>, <code>piwiz</code>, <code>swap</code>, <code>triggerhappy</code>, <code>wifi</code>.
+**<code>bluetooth</code> &mdash; Block bluetooth via /etc/modprobe.d/blacklist-sdm-bluetooth.conf and disable the hciuart service
+**<code>piwiz</code> &mdash; Don't run piwiz during first system boot if LXDE is installed. All the settings in piwiz can be accomplished in sdm
+**<code>swap</code> &mdash; Disables the dphys-swapfile service. No service, no swap file.
+**<code>triggerhappy</code> &mdash; Disable the Triggerhappy service, which most people don't use. This also disables the udev rule that creates boot-time log spew.
+**<code>wifi</code> &mdash; Disable wifi via /etc/modprobe.d/blacklist-sdm-wifi.conf, which disables the onboard WiFi adapter.
+* <code>--dtoverlay</code> ''string'' &mdash; Add a dtoverlay to /boot/config.txt with the specified string, one dtoverlay per switch. Multiple <code>--dtoverlay</code> switches can be specified. They will all be added to config.txt
+* <code>--dtparam</code> ''string'' &mdash; Add a dtparam to /boot/config.txt with the specified string, one dtparam per switch. Multiple --dtparam switches can be specified. They will all be added to config.txt
+* <code>--eeprom</code> ''value'' &mdash; Change the eeprom value in /etc/default/rpi-eeprom-update. The RasPiOS default is 'critical', which is fine for most users. Change only if you know what you're doing.
+* <code>--exports</code> ''file'' &mdash; Copy the specified file into the image as /etc/exports
+* <code>--fstab</code> ''file'' &mdash; Append the contents of the specified file to /etc/fstab in the Customized Image. This is useful if you want the same /etc/fstab entries on your RasPiOS systems.
 * <code>--gadget-mode</code> &mdash; Configure the image to be a USB gadget.
-* <code>--groups</code> '''grouplist''' &mdash; Specify the groups to be added to new user created with <code>--user</code>. The default list is: dialout,cdrom,floppy,audio,video,plugdev,users,adm,sudo,users,input,netdev,spi,i2c,gpio
+* <code>--groups</code> ''grouplist'' &mdash; Specify the groups to be added to new user created with <code>--user</code>. The default list is:
+:::dialout,cdrom,floppy,audio,video,plugdev,users,adm,sudo,users,input,netdev,spi,i2c,gpio
 * <code>--hdmi-force-hotplug</code> &mdash; Enable the hdmi_force_hotplug setting in /boot/config.txt
-* <code>--hdmigroup</code> '''num''' &mdash; hdmigroup setting in /boot/config.txt
-* <code>--hdmimode</code> '''num''' &mdash; hdmimode setting in /boot/config.txt
-* <code>--host</code> '''hostname''' or <code>--hostname</code> '''hostname''' &mdash; Specifies the name of the host to set onto the SD Card when burning it.
-* <code>--hotspot</code> '''config-file''' &mdash; Install and Configure a hotspot (Access Point). This is done in accordance with the guides on the Raspberry Pi website:
-::''' [https://www.raspberrypi.org/documentation/configuration/wireless/access-point-routed.md](URL)
-::''' [https://www.raspberrypi.org/documentation/configuration/wireless/access-point-bridged.md](URL)
-::
+* <code>--hdmigroup</code> ''num'' &mdash; hdmigroup setting in /boot/config.txt
+* <code>--hdmimode</code> ''num'' &mdash; hdmimode setting in /boot/config.txt
+* <code>--host</code> ''hostname'' or <code>--hostname</code> ''hostname'' &mdash; Specifies the name of the host to set onto the SD Card when burning it.
+* <code>--hotspot</code> ''config-file'' &mdash; Install and Configure a hotspot (Access Point). This is done in accordance with the guides on the Raspberry Pi website:
+::(https://www.raspberrypi.org/documentation/configuration/wireless/access-point-routed.md)
+::(https://www.raspberrypi.org/documentation/configuration/wireless/access-point-bridged.md)
+
 ::When <code>--hotspot</code> is used, the hotspot is installed and configured at the end of Phase 1. The system is set to automatically restart at the completion of FirstBoot to help ensure that the hotspot is correctly configured. '''Check the logs!'''
 
 ::The hotspot configuration is specified in '''config-file''', which contains a set of directives, one per line. The settings shown here are the defaults:
@@ -392,94 +393,95 @@ enable="true"
 include=""
 ```
 
-* <code>--journal</code> '''type''' &mdash; '''type''' specifies how to configure the system log. The default is <code>syslog</code>, which is "as configured" in RasPiOS. For the other values, the rsyslog service is disabled and logging configured:
-::''' <code>persistent</code>: Makes a permanent journal in /var/log
-::''' <code>volatile</code>: The journal is in memory and not retained across system restarts
-::''' <code>none</code>: There is no system journal
-* <code>--keymap</code> '''keymapname''' &mdash; Specifies the keymap to set into the image, or burn onto the SD Card. <code>--keymap</code> can be specified when customizing the image and/or when burning the SD card. Specifying <code>--keymap</code> with <code>--burn</code> overrides whatever is in the image. Also see <code>--l10n</code>. See the '''layout''' section in /usr/share/doc/keyboard-configuration/xorg.list for a complete list of keymaps.
-* <code>--l10n</code> &mdash; Build the image with the Keymap, Locale, Timezone, and WiFi Country of the system on which sdm is running. Note that the switch name is lowercase '''L10N''', which is shorthand for "localization", just like '''I18N''' is shorthand for "internationalization". Both <code>--l10n</code> and <code>--L10n</code> are accepted.
+* <code>--journal</code> ''type'' &mdash; ''type'' specifies how to configure the system log. The default is <code>syslog</code>, which is "as configured" in RasPiOS. For the other values, the rsyslog service is disabled and logging configured:
+**<code>persistent</code>: Makes a permanent journal in /var/log
+**<code>volatile</code>: The journal is in memory and not retained across system restarts
+**<code>none</code>: There is no system journal
+* <code>--keymap</code> ''keymapname'' &mdash; Specifies the keymap to set into the image, or burn onto the SD Card. <code>--keymap</code> can be specified when customizing the image and/or when burning the SD card. Specifying <code>--keymap</code> with <code>--burn</code> overrides whatever is in the image. Also see <code>--l10n</code>. See the ''layout'' section in /usr/share/doc/keyboard-configuration/xorg.list for a complete list of keymaps.
+* <code>--l10n</code> &mdash; Build the image with the Keymap, Locale, Timezone, and WiFi Country of the system on which sdm is running. Note that the switch name is lowercase ''L10N'', which is shorthand for "localization", just like ''I18N'' is shorthand for "internationalization". Both <code>--l10n</code> and <code>--L10n</code> are accepted.
 * <code>--loadlocal USB</code> &mdash; WiFi Credentials are read from a USB device. The switch keyword value USB is required. The Credentials must be in the file <code>local-settings.txt</code> in the root directory of the USB device. <code>local-settings.txt</code> has three text lines in it, specifying the WiFi Country, WiFi SSID and password in the format:
-
-        country=2 letter country code
-        ssid=yourSSIDname
-        password=yourWiFiPassword
-
+*:
+```
+    country=2 letter country code
+    ssid=yourSSIDname
+    password=yourWiFiPassword
+```
 ::<code>local-settings.txt</code> can include 3 additional lines for setting <code>keymap</code>, <code>locale</code>, and <code>timezone</code>. These take the same values as the <code>--keymap</code>, <code>--locale</code>, and <code>--timezone</code> command switches.
 
 ::The First Boot process will wait for and use the first non-mounted USB device that is found. If the file <code>local-settings.txt</code> is not found on that USB device, First Boot will print a message on the console, and the wait process will be restarted, so the remote user can update their USB device as needed. See /usr/share/zoneinfo/iso3166.tab for the complete WiFi Country code list. If <code>--loadlocal</code> is used, <code>--wifi-country</code> and the WiFi Country setting obtained from <code>--l10n</code> are ignored.
 
 ::In addition to the switch value USB, the <code>--loadlocal</code> switch also accepts the values <code>flashled</code> and <code>internet</code>. The <code>flashled</code> value causes the First Boot process to flash the green Pi LED with progress indicators. See the LED Flashing section below for details. The <code>internet</code> value causes First Boot to check that the Pi has Internet access. If there is no internet access, First Boot will restart the load from USB process.
 
-* <code>--loadlocal wifi</code> &mdash; Starts a WiFi Captive Portal to obtain and test the WiFi Credentials during the First Boot. See the Captive Portal section below for details. The '''flashled''' and '''internet''' options are not supported with <code>--loadlocal wifi</code>.
-* <code>--locale</code> '''localename''' &mdash; The locale is specified just as you'd set it in raspi-config. For example, in the USA, one might use en_US.UTF-8, and in the UK en_UK.UTF-8. See /usr/share/i18n/SUPPORTED for a complete locale list.
-* <code>--logwidth</code> '''N''' &mdash; Set the maximum log line width before lines are split. Default is 96 characters.
-* <code>--lxde-config</code> '''args''' &mdash; Copy the specified LXDE app configuration files into the image. See the section below "Using the --lxde-config switch"
-* <code>--modprobe</code> '''file''' &mdash; Copy the modprobe file to /etc/modprobe.d. <code>--modprobe</code> can be specified multiple times to copy multiple files.
-* <code>--motd</code> '''file''' &mdash; Copy the specified file to /etc/motd. The original /etc/motd is renamed to /etc/motd.orig. You can easily create a null message of the day by using <code>--motd /dev/null</code>
+* <code>--loadlocal wifi</code> &mdash; Starts a WiFi Captive Portal to obtain and test the WiFi Credentials during the First Boot. See the Captive Portal section below for details. The ''flashled'' and ''internet'' options are not supported with <code>--loadlocal wifi</code>.
+* <code>--locale</code> ''localename'' &mdash; The locale is specified just as you'd set it in raspi-config. For example, in the USA, one might use en_US.UTF-8, and in the UK en_UK.UTF-8. See /usr/share/i18n/SUPPORTED for a complete locale list.
+* <code>--logwidth</code> ''N'' &mdash; Set the maximum log line width before lines are split. Default is 96 characters.
+* <code>--lxde-config</code> ''args'' &mdash; Copy the specified LXDE app configuration files into the image. See the section below "Using the --lxde-config switch"
+* <code>--modprobe</code> ''file'' &mdash; Copy the modprobe file to /etc/modprobe.d. <code>--modprobe</code> can be specified multiple times to copy multiple files.
+* <code>--motd</code> ''file'' &mdash; Copy the specified file to /etc/motd. The original /etc/motd is renamed to /etc/motd.orig. You can easily create a null message of the day by using <code>--motd /dev/null</code>
 * <code>--mouse left</code> &mdash; If LXDE is installed, set the Mouse to be left-handed (for those that are in their right mind).
 * <code>--norestart</code> or <code>--noreboot</code> &mdash; Do not restart the system after the First Boot. This is useful if you set <code>--restart</code> when you build the image, but want to disable the automatic restart for a particular SD Card when you burn it.
-* <code>--nspawnsw</code> '''"switches"''' &mdash; Provide additional switches for the systemd-nspawn command. See <code>man systemd-nspawn</code>.
-* <code>--password-pi</code> '''password''' &mdash; Specify the password for the "pi" user. See '''Important note about Passwords''' below for details
-* <code>--password-root</code> '''password''' &mdash; Specify the password for root. See '''Important note about Passwords''' below for details
-* <code>--password-same</code> '''arg''' &mdash; Specify whether all accounts should have the same password. '''arg''' can be '''yes''' or '''no'''. '''All accounts''' includes '''pi''', the user specified by <code>--user</code>, and root, if <code>--rootpwd</code> is specified.
-* <code>--password-user</code> '''password''' &mdash; Specify the password for the <code>--user</code> user. See '''Important note about Passwords''' below for details
-* <code>--poptions</code> '''value''' &mdash; Controls which functions will be performed by sdm-phase1. Possible values include:
-::''' '''apps''' &mdash; install the '''apps'''
-::''' '''noautoremove''' &mdash; do not do an <code>apt autoremove</code>
-::''' '''noupdate''' &mdash; do not do an <code>apt update</code>
-::''' '''nodmconsole''' &mdash; do not enable Display Manager on console (xdm or wdm only)
-::''' '''noupgrade''' &mdash; do not do an <code>apt upgrade</code>
-::''' '''novnc''' &mdash; do not configure VNC even if <code>--vnc</code> on command line
-::''' '''samba''' &mdash; streamlined, promptless Samba install
-::''' '''xapps''' &mdash; install the '''xapps'''
+* <code>--nspawnsw</code> ''"switches"'' &mdash; Provide additional switches for the systemd-nspawn command. See <code>man systemd-nspawn</code>.
+* <code>--password-pi</code> ''password'' &mdash; Specify the password for the "pi" user. See ''Important note about Passwords'' below for details
+* <code>--password-root</code> ''password'' &mdash; Specify the password for root. See ''Important note about Passwords'' below for details
+* <code>--password-same</code> ''arg'' &mdash; Specify whether all accounts should have the same password. ''arg'' can be '''yes''' or '''no'''. ''All accounts'' includes ''pi'', the user specified by <code>--user</code>, and root, if <code>--rootpwd</code> is specified.
+* <code>--password-user</code> ''password'' &mdash; Specify the password for the <code>--user</code> user. See ''Important note about Passwords'' below for details
+* <code>--poptions</code> ''value'' &mdash; Controls which functions will be performed by sdm-phase1. Possible values include:
+**'''apps''' &mdash; install the ''apps''
+**'''noautoremove''' &mdash; do not do an <code>apt autoremove</code>
+**'''noupdate''' &mdash; do not do an <code>apt update</code>
+**'''nodmconsole''' &mdash; do not enable Display Manager on console (xdm or wdm only)
+**'''noupgrade''' &mdash; do not do an <code>apt upgrade</code>
+**'''novnc''' &mdash; do not configure VNC even if <code>--vnc</code> on command line
+**'''samba''' &mdash; streamlined, promptless Samba install
+**'''xapps''' &mdash; install the ''xapps''
 
-::Enter multiple values as a single string separated by commas. For example <code>--poptions apps,xapps<code> or <code>--poptions noupdate,noupgrade<code>
+::Enter multiple values as a single string separated by commas. For example <code>--poptions apps,xapps</code> or <code>--poptions noupdate,noupgrade</code>
 
-* <code>--rclocal</code> '''command''' &mdash; Add the specified command to /etc/rc.local. Multiple <code>--rclocal</code> switches can be specified, and the commands are added in the order specified on the command line.
-* <code>--reboot n</code> &mdash; Restart the system at the end of the First Boot after waiting an additional '''n''' seconds. The <code>-reboot</code> switch can be used on the command when customizing the IMG (will apply to all SD Cards) or on the <code>--burn</code> command (will apply only to SD cards burned with <code>--restart</code> set. The system will not restart until the boot process has fully completed. Waiting an additional time may be useful if your system has services that take longer to start up on the first boot. sdm waits until '''n''' seconds (n=20 for <code>--restart</code>) after the graphical or multi-user target is reached.
+* <code>--rclocal</code> ''command'' &mdash; Add the specified command to /etc/rc.local. Multiple <code>--rclocal</code> switches can be specified, and the commands are added in the order specified on the command line.
+* <code>--reboot n</code> &mdash; Restart the system at the end of the First Boot after waiting an additional ''n'' seconds. The <code>-reboot</code> switch can be used on the command when customizing the IMG (will apply to all SD Cards) or on the <code>--burn</code> command (will apply only to SD cards burned with <code>--restart</code> set. The system will not restart until the boot process has fully completed. Waiting an additional time may be useful if your system has services that take longer to start up on the first boot. sdm waits until ''n'' seconds (n=20 for <code>--restart</code>) after the graphical or multi-user target is reached.
 * <code>--redo-customize</code> &mdash; Directs sdm to not prompt for confirmation to redo the customization on a target found to already be customized.
 * <code>--regenerate-ssh-host-keys</code> &mdash; The sdm FirstBoot process will regenerate the SSH host keys on the first system boot once the system time has been synchronized. The system will move ahead and regenerate the keys if the time has not been synchronized within 60 seconds.
 * <code>--restart</code> &mdash; Restart the system at the end of the First Boot. The <code>--restart</code> switch and <code>--reboot</code> are synonomous except that you cannot specify an additional restart wait with the <code>--restart</code> switch.
 * <code>--showapt</code> &mdash; Show the output from apt (Package Manager) on the terminal in Phase 1. By default, the output is not displayed on the terminal. All apt output is captured in /etc/sdm/apt.log in the IMG.
 * <code>--showpwd</code> &mdash; Show the passwords set on accounts in /etc/sdm/history
-* <code>--ssh</code> '''SSHoption''' &mdash; Control how SSH is enabled in the image. If <code>--ssh</code> is not specified or if  '''SSHoption''' is <code>service</code>, SSH will be enabled in the image using the SSH service, just like RasPiOS. if <code>--ssh none</code> is specified SSH will not be enabled at all. If <code>--ssh socket</code> is specified SSH will be enabled using SSH sockets via systemd instead of having the SSH service hanging around all the time.
+* <code>--ssh</code> ''SSHoption'' &mdash; Control how SSH is enabled in the image. If <code>--ssh</code> is not specified or if  ''SSHoption'' is <code>service</code>, SSH will be enabled in the image using the SSH service, just like RasPiOS. if <code>--ssh none</code> is specified SSH will not be enabled at all. If <code>--ssh socket</code> is specified SSH will be enabled using SSH sockets via systemd instead of having the SSH service hanging around all the time.
 * <code>--svcdisable</code> and <code>--svcenable</code> &mdash; Enable or disable named services, specified as comma-separate list, as part of the first system boot processing. 
-* <code>--swap</code> '''n''' &mdash; Set the swap size to '''n'''MB. This overrides <code>--disable swap</code>
-* <code>--sysctl</code> '''file''' &mdash; Copy the specified file into the image in /etc/sysctl.d. <code>--sysctl</code> can be speicified multiple times to copy multiple files.
-* <code>--systemd-config</code> '''item''':'''file''' &mdash; Specify config files for the various systemd functions. '''item''' is one of: 	    <code>login</code>, <code>network</code>, <code>resolve</code>, <code>system</code>, <code>timesync</code>, <code>user</code>. The specified file is put into the directory /etc/systemd/'''item'''.conf.d, and the filename must be terminated with ".conf" in order for systemd to process them during systemd initialization. See the corresponding man page for details: <code>man logind.conf</code>, <code>man networkd.conf</code>, <code>man resolved.conf</code>, <code>man systemd-system.conf</code>, <code>man timesyncd.conf</code>, and <code>man systemd-user.conf</code>. The most useful of these is probably 'timesync', which lets you easily set a time server address.
-* <code>--timezone</code> '''tzname''' &mdash; Set the timezone for the system.  See <code>sudo timedatectl list-timezones | less</code> for a complete list of timezones.
-* <code>--udev</code> '''file''' &mdash; Copy the udev rule file to /etc/udev/rules.d. <code>--udev</code> can be specified multiple times to copy multiple files.
-* <code>--user</code> '''username''' &mdash; Specify a username to be created in the IMG. 
-* <code>--uid</code> '''uid''' &mdash; Use the specified uid rather than the next assignable uid for the new user, if created.
-* <code>--vnc</code> '''args''' &mdash; Install VNC into the image. See the Installing/Configuring VNC section below for complete details.
-* <code>--vncbase</code> '''base''' &mdash; Set the base port for VNC virtual desktops; RealVNC Console service is not changed.
-* <code>--wifi-country</code> '''countryname''' &mdash; Specify the name of the country to use for the WiFi Country setting. See /usr/share/zoneinfo/iso3166.tab for the complete WiFi Country code list. Also see the <code>--l10n</code> command switch which will extract the current WiFi Country setting from /etc/wpa_supplicant/wpa_supplicant.conf or /etc/wpa_supplicant/wpa_supplicant-wlan0.conf on the system on which sdm is running.
-* <code>--wpa</code> '''conffile''' &mdash; Specify the wpa_supplicant.conf file to use. You can either specify your wpa_supplicant.conf on the command line, or copy it into your image in your sdm-customphase script. See the sample sdm-customphase for an example. <code>--wpa</code> can also be specified when burning the SD Card.
-* <code>--nowpa</code> &mdash; Use this to tell sdm that you really meant to not provide a wpa_supplicant.conf file. You must either specify <code>--wpa</code> or <code>--nowpa</code> when customizing an IMG. This is useful if you want to build SD Cards for different networks. You can use <code>--nowpa</code> when you customize the IMG, and then specify <code>--wpa</code> '''conffile''' when burning the SD Card.
-* <code>--xapps</code> '''xapplist''' &mdash; Like <code>--apps</code>, but specifies the list of apps to install when <code>--poptions xapps</code> is specified.
-* <code>--xmb</code> '''n''' &mdash; Specify the number of MB to extend the image. The default is 2048 (MB), which is 2GB. You may need to increase this depending on the number of packages you choose to install in Phase 1. If the image isn't large enough, package installations will fail. If the image is too large, it will consume more disk space, and burning the image to an SD Card will take longer.
+* <code>--swap</code> ''n'' &mdash; Set the swap size to ''n''MB. This overrides <code>--disable swap</code>
+* <code>--sysctl</code> ''file'' &mdash; Copy the specified file into the image in /etc/sysctl.d. <code>--sysctl</code> can be speicified multiple times to copy multiple files.
+* <code>--systemd-config</code> ''item'':''file'' &mdash; Specify config files for the various systemd functions. ''item'' is one of: 	    <code>login</code>, <code>network</code>, <code>resolve</code>, <code>system</code>, <code>timesync</code>, <code>user</code>. The specified file is put into the directory /etc/systemd/''item''.conf.d, and the filename must be terminated with ".conf" in order for systemd to process them during systemd initialization. See the corresponding man page for details: <code>man logind.conf</code>, <code>man networkd.conf</code>, <code>man resolved.conf</code>, <code>man systemd-system.conf</code>, <code>man timesyncd.conf</code>, and <code>man systemd-user.conf</code>. The most useful of these is probably 'timesync', which lets you easily set a time server address.
+* <code>--timezone</code> ''tzname'' &mdash; Set the timezone for the system.  See <code>sudo timedatectl list-timezones | less</code> for a complete list of timezones.
+* <code>--udev</code> ''file'' &mdash; Copy the udev rule file to /etc/udev/rules.d. <code>--udev</code> can be specified multiple times to copy multiple files.
+* <code>--user</code> ''username'' &mdash; Specify a username to be created in the IMG. 
+* <code>--uid</code> ''uid'' &mdash; Use the specified uid rather than the next assignable uid for the new user, if created.
+* <code>--vnc</code> ''args'' &mdash; Install VNC into the image. See the Installing/Configuring VNC section below for complete details.
+* <code>--vncbase</code> ''base'' &mdash; Set the base port for VNC virtual desktops; RealVNC Console service is not changed.
+* <code>--wifi-country</code> ''countryname'' &mdash; Specify the name of the country to use for the WiFi Country setting. See /usr/share/zoneinfo/iso3166.tab for the complete WiFi Country code list. Also see the <code>--l10n</code> command switch which will extract the current WiFi Country setting from /etc/wpa_supplicant/wpa_supplicant.conf or /etc/wpa_supplicant/wpa_supplicant-wlan0.conf on the system on which sdm is running.
+* <code>--wpa</code> ''conffile'' &mdash; Specify the wpa_supplicant.conf file to use. You can either specify your wpa_supplicant.conf on the command line, or copy it into your image in your sdm-customphase script. See the sample sdm-customphase for an example. <code>--wpa</code> can also be specified when burning the SD Card.
+* <code>--nowpa</code> &mdash; Use this to tell sdm that you really meant to not provide a wpa_supplicant.conf file. You must either specify <code>--wpa</code> or <code>--nowpa</code> when customizing an IMG. This is useful if you want to build SD Cards for different networks. You can use <code>--nowpa</code> when you customize the IMG, and then specify <code>--wpa</code> ''conffile'' when burning the SD Card.
+* <code>--xapps</code> ''xapplist'' &mdash; Like <code>--apps</code>, but specifies the list of apps to install when <code>--poptions xapps</code> is specified.
+* <code>--xmb</code> ''n'' &mdash; Specify the number of MB to extend the image. The default is 2048 (MB), which is 2GB. You may need to increase this depending on the number of packages you choose to install in Phase 1. If the image isn't large enough, package installations will fail. If the image is too large, it will consume more disk space, and burning the image to an SD Card will take longer.
 
 == Using the --lxde-config switch ==
 
-The <code>--lxde-config</code> switch directs sdm to load the specified app LXDE configuration files into the image in the /home/'''user'''/.config directory tree. '''user''' will be pi by default, or the user specified by <code>--user</code>.
+The <code>--lxde-config</code> switch directs sdm to load the specified app LXDE configuration files into the image in the /home/''user''/.config directory tree. ''user'' will be pi by default, or the user specified by <code>--user</code>.
 
 The <code>--lxde-config</code> switch takes a comma-separate argument. The complete switch specification is:
-
-    --lxde-config pcmanfm:/path/to/pcmanfm.conf,libfm:/path/to/libfm.conf,lxterminal:/path/to/lxterminal.conf
-
+```
+--lxde-config pcmanfm:/path/to/pcmanfm.conf,libfm:/path/to/libfm.conf,lxterminal:/path/to/lxterminal.conf
+```
 You do not need to specify all the config files. If you only want to customize lxterminal, you only need specify that. If you are customizing pcmanfm, you'll need to specify config files for both pcmanfm AND libfm (I have no idea why pcmanfm uses two config files!)
 
 Here's how to establish your custom configuration files:
 
 * Boot a RasPiOS Desktop system with LXDE
 * Customize lxterminal and/or pcmanfm preferences in the apps as desired
-* Copy the configuration files from your Pi to a shared directory, so that they are available on the Pi that you'll be using for sdm. They don't really need to be in a '''shared directory''' per se, just a directory available to sdm. The config files can be found at
-::''' '''libfm:''' /home/'''user'''/.config/libfm.conf
-::''' '''pcmanfm:''' /home/'''user'''/.config/LXDE-pi/pcmanfm.conf
-::''' '''lxterminal:''' /home/'''user'''/.config/lxterminal/lxterminal.conf
+* Copy the configuration files from your Pi to a shared directory, so that they are available on the Pi that you'll be using for sdm. They don't really need to be in a ''shared directory'' per se, just a directory available to sdm. The config files can be found at
+**'''libfm:''' /home/''user''/.config/libfm.conf
+**'''pcmanfm:''' /home/''user''/.config/LXDE-pi/pcmanfm.conf
+**'''lxterminal:''' /home/''user''/.config/lxterminal/lxterminal.conf
 * Add the --lxde-config switch with the appropriate arguments to your sdm command line
 * The specified files will be copied into the IMG during Phase 0, when both the host and IMG are acessible
-* The files will be moved to the correct directory locations in /home/'''user'''/.config during Phase 1
+* The files will be moved to the correct directory locations in /home/''user''/.config during Phase 1
 * When you boot your newly-created customized image, your settings will be in place
 
 If the target IMG does not have LXDE installed no changes will be made, although the files will be copied to /etc/sdm/assets.
@@ -517,14 +519,14 @@ The <code>--vnc</code> switch is used to install and configure VNC in your image
 
 The arguments '''real''', '''tiger''', and/or '''tight''' must precede all resolution settings. see the examples below.
 
-By default Virtual VNC desktops are configured with ports 5901, 5902, ... This can be modified with the <code>--vncbase</code> '''base''' switch. For instance, <code>--vncbase 6400</code> would place the VNC virtual desktops at ports 6401, 6402, ...
+By default Virtual VNC desktops are configured with ports 5901, 5902, ... This can be modified with the <code>--vncbase</code> ''base'' switch. For instance, <code>--vncbase 6400</code> would place the VNC virtual desktops at ports 6401, 6402, ...
 
 For RasPiOS Desktop, RealVNC Server will be enabled automatically. Well, actually, it will be disabled for the first boot of the system as will the graphical desktop, and the sdm FirstBoot service will-reenable both for subsequent use.
 
 For RasPiOS Lite, if <code>--poptions nodmconsole</code> is specified AND the Display Manager is xdm or wdm, the Display Manager will not be started on the console, and neither will RealVNC Server. It can be started later, if desired, with <code>sudo systemctl enable --now vncserver-x11-serviced</code>. Note, however, that you must enable the Display Manager as well for it to really be enabled. To enable the Display Manager:
 
-* '''xdm:'''&nbsp;<code>sed -i "s/\#\:0 local \/usr\/bin\/X :0 vt7 -nolisten tcp/\:0 local \/usr\/bin\/X :0 vt7 -nolisten tcp/"  /etc/X11/xdm/Xservers</code>
-* '''wdm:''' <code>sed -i "s/\#\:0 local \/usr\/bin\/X :0 vt7 -nolisten tcp/\:0 local \/usr\/bin\/X :0 vt7 -nolisten tcp/"  /etc/X11/wdm/Xservers</code>
+* '''xdm:'''<code>sed -i "s/\#\:0 local \/usr\/bin\/X :0 vt7 -nolisten tcp/\:0 local \/usr\/bin\/X :0 vt7 -nolisten tcp/"  /etc/X11/xdm/Xservers</code>
+* '''wdm:'''<code>sed -i "s/\#\:0 local \/usr\/bin\/X :0 vt7 -nolisten tcp/\:0 local \/usr\/bin\/X :0 vt7 -nolisten tcp/"  /etc/X11/wdm/Xservers</code>
 
 
 '''Examples:'''
@@ -579,7 +581,7 @@ There are cases where it is desirable to do per-device customization on the SD C
 
 If the only differences between your "standard" image and per-device customizations are relatively modest (from your perspective), it you can use Burn Scripts to implement these customizations on the burn output device or file.
 
-In the first case (copying additional files), your script will need access to both the host system and the SD Card. <code>--b1script</code> should be used for this. The execution environment for <code>--b1script</code> is the same as '''Phase 0''' described above, and should follow the guidelines for a Custom Phase Script Phase 0.
+In the first case (copying additional files), your script will need access to both the host system and the SD Card. <code>--b1script</code> should be used for this. The execution environment for <code>--b1script</code> is the same as ''Phase 0'' described above, and should follow the guidelines for a Custom Phase Script Phase 0.
 
 In the second and third cases, your script wants to do things in the context of the newly-created system. sdm will nspawn into the SD Card, so your script should follow the guidelines for a Custom Phase Script Phase 1.
 
@@ -630,7 +632,7 @@ apt-cacher-ng requires a system running the apt-cacher server. For your sanity a
 
 Once you have configured the server system, copy sdm-apt-cacher to the server and execute the command <code>sudo /path/to/sdm-apt-cacher server</code>. This will install apt-cacher-ng on the server and configure it for use. If the server firewall blocks port 3142 you'll need to add a rule to allow it.
 
-Once you have the apt-cacher server configured you can use the <code>--aptcache</code> '''IPaddr''' sdm command switch to configure the IMG system to use the APT cacher.
+Once you have the apt-cacher server configured you can use the <code>--aptcache</code> ''IPaddr'' sdm command switch to configure the IMG system to use the APT cacher.
 
 If you have other existing, running Pis that you want to convert to using your apt-cacher server, copy sdm-apt-cacher to each one and execute the command <code>sudo /path/to/sdm-apt-cacher client</code>.
 
@@ -640,9 +642,9 @@ As noted above, <code>--loadlocal usb,flashled</code> will cause the First Boot 
 
 * <code>..- ..- ..-</code>  &mdash; First Boot is waiting for an unmounted USB device to appear with the file <code>local-settings.txt</code> on it.
 * <code>... --- ...</code>  &mdash; An error was found in <code>local-settings.txt</code>. Errors can include:
-::''' ssid or password are not specified, or are the null string
-::''' An invalid WiFi Country was specified
-::''' An invalid Keymap, Locale, or Timezone was specified
+** ssid or password are not specified, or are the null string
+** An invalid WiFi Country was specified
+** An invalid Keymap, Locale, or Timezone was specified
 * <code>-- -- -- --</code>  &mdash; WiFi did not connect
 * <code>..... ..... .....</code>  &mdash; WiFi connected
 * <code>.-.-.- .-.-.- .-.-.- .-.-.-</code>  &mdash; Internet is accessible
